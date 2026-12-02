@@ -6,10 +6,10 @@
 <title>Sirf tumhare liye</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#ffd9e2;--bg2:#fff0e3;--paper:#fffaf2;--ink:#5a2a3a;--soft:#b0607a;--pink:#ff6b8b;--pink2:#ff9db3;--shadow:rgba(176,96,122,.3);--line:rgba(255,107,139,.2);
+:root{--bg1:#d6e8ff;--bg2:#eef6ff;--paper:#fafdff;--ink:#1b3556;--soft:#4a78b0;--pink:#3b82f6;--pink2:#93c5fd;--deep:#2563eb;--onpink:#fff;--shadow:rgba(60,100,170,.3);--line:rgba(59,130,246,.2);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b1420;--bg2:#3d1c28;--paper:#4a2633;--ink:#ffe6ec;--soft:#ffb3c4;--shadow:rgba(0,0,0,.5);--line:rgba(255,179,196,.18);color-scheme:dark}}
-:root[data-theme="dark"]{--bg1:#2b1420;--bg2:#3d1c28;--paper:#4a2633;--ink:#ffe6ec;--soft:#ffb3c4;--shadow:rgba(0,0,0,.5);--line:rgba(255,179,196,.18);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0f1b30;--bg2:#172a47;--paper:#1f3659;--ink:#e3efff;--soft:#a9cbff;--shadow:rgba(0,0,0,.5);--line:rgba(169,203,255,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0f1b30;--bg2:#172a47;--paper:#1f3659;--ink:#e3efff;--soft:#a9cbff;--shadow:rgba(0,0,0,.5);--line:rgba(169,203,255,.18);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,var(--bg1),transparent 55%),radial-gradient(circle at 90% 90%,var(--pink2),transparent 50%),var(--bg2);background-attachment:fixed;overflow-x:hidden;display:flex;justify-content:center}
@@ -28,8 +28,8 @@ h1{font-family:'Caveat',cursive;font-size:2.7rem;margin:6px 0 0;line-height:1.1}
 .env:active{transform:scale(.95)}
 .env .back,.env .front{position:absolute;inset:0;border-radius:16px}
 .env .back{background:var(--pink2);box-shadow:0 16px 32px var(--shadow)}
-.env .front{background:linear-gradient(var(--pink),#ff5a7e);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-.env .flap{position:absolute;left:0;right:0;top:0;height:94px;background:#ff5278;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3;border-radius:16px 16px 0 0}
+.env .front{background:linear-gradient(var(--pink),var(--deep));clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:94px;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3;border-radius:16px 16px 0 0}
 .env .seal{position:absolute;left:50%;top:78px;transform:translate(-50%,-50%);font-size:38px;z-index:4;animation:beat 1.2s infinite}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .seal{opacity:0;transition:opacity .2s}
@@ -54,7 +54,7 @@ h1{font-family:'Caveat',cursive;font-size:2.7rem;margin:6px 0 0;line-height:1.1}
 .cnt{color:var(--soft);font-family:'Caveat',cursive;font-size:1.4rem;min-height:30px;margin-bottom:10px}
 .btns{display:flex;flex-direction:column;gap:14px;align-items:center;min-height:130px;position:relative}
 .btn{font:800 1.05rem 'Nunito',sans-serif;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;transition:transform .15s}
-.yes{background:linear-gradient(135deg,var(--pink),#ff4f7a);color:#fff;box-shadow:0 10px 22px var(--shadow);font-size:1.15rem;transform-origin:center}
+.yes{background:linear-gradient(135deg,var(--pink),var(--deep));color:var(--onpink);box-shadow:0 10px 22px var(--shadow);font-size:1.15rem;transform-origin:center}
 .no{background:var(--paper);color:var(--soft);box-shadow:0 4px 12px var(--shadow)}
 .no.run{position:fixed;z-index:10;transition:left .25s,top .25s}
 /* yay */
@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
   <p class="sub">Ek chhoti si cheez, bohot sara pyaar ke sath</p>
 
   <button class="env" id="env" aria-label="Open the letter">
-    <div class="back"></div><div class="front"></div><div class="flap"></div><div class="seal">💗</div>
+    <div class="back"></div><div class="front"></div><div class="flap"></div><div class="seal">💙</div>
   </button>
   <div class="hint" id="hint">tap karo na 🥹</div>
 
@@ -128,7 +128,7 @@ const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 $('to').textContent = CONFIG.to;
 
-const emojis = ['💗','💖','💕','🌸','✨','🧸','🎀'];
+const emojis = ['💙','☁️','🦋','✨','🧸','🎀'];
 function hearts(n){
   for(let i=0;i<n;i++){
     const s = document.createElement('span');
